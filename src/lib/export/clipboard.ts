@@ -297,8 +297,7 @@ function renderBlock(block: Block, labels: DocumentLabels, lang: DocLang): strin
 export type CopyTier = "clipboard-item" | "exec-command" | "manual";
 
 export type CopyOutcome =
-  | { ok: true; tier: CopyTier }
-  | { ok: false; tier: "manual"; detail: string };
+  { ok: true; tier: CopyTier } | { ok: false; tier: "manual"; detail: string };
 
 /**
  * Three tiers, in order (§15.1). Tier 3 matters more than it looks: it is the
