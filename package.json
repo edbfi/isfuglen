@@ -21,6 +21,11 @@
     "check:bundle": "bun run build:assets && astro build && bun run scripts/check-bundle.ts",
     "check:native": "bunx --bun svelte-check --tsgo --tsconfig ./tsconfig.json"
   },
+  "overrides": {
+    "svgo@4.1.0": {
+      "css-select": "7.0.0"
+    }
+  },
   "dependencies": {
     "@astrojs/svelte": "9.1.6",
     "@fontsource-variable/source-sans-3": "5.3.2",
