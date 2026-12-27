@@ -108,6 +108,12 @@ export async function paginate(options: PaginateOptions): Promise<PaginationResu
   // after the partial one, and the preview then shows the document twice.
   await settleAssets(source, Math.min(budget, 1500));
 
+  // Paged.js 0.5 reconstructs element parents by data-ref, but its parser
+  // only marks descendants of the input. Give it the siblings in a fragment
+  // so it never tries to reconstruct the unmarked parsing container.
+  const content = document.createDocumentFragment();
+  while (source.firstChild) content.appendChild(source.firstChild);
+
   const collected: CSSStyleSheet[] = [];
   const previous = activeSheets;
   let previewer: Awaited<ReturnType<typeof loadPreviewer>> | undefined;
@@ -140,7 +146,7 @@ export async function paginate(options: PaginateOptions): Promise<PaginationResu
     // passing the text directly avoids a second network request for a
     // stylesheet the bundle already contains.
     const flow = await withTimeout(
-      previewer.preview(source, [{ "nl-paged": options.css }], stage),
+      previewer.preview(content, [{ "nl-paged": options.css }], stage),
       budget,
     );
 
