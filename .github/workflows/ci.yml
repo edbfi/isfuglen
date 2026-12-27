@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Keep ci-ok unconditional: path filters can leave the required check pending.
+# Keep ci-ok unconditional. Path filters can leave the required check pending.
+# Add PR checks as steps in ci-ok. A separate job could fail without blocking merge.
 # Bun only: a bare bin runs its `#!/usr/bin/env node` with the runner's Node, so scripts run with
 # `bun run --bun`, bins with `bunx --bun`, and lifecycle scripts call `bun --bun <bin>` (bun ci
 # ignores --bun there, oven-sh/bun#44584).
@@ -23,6 +24,7 @@ jobs:
         with: { persist-credentials: false }
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with: { version: latest-known, require-checksums: true, enable-cache: false }
+      # Prepare for the edbfi-ci script hooks. The v0.1.0 privileged-jobs hook still pins 3.14.
       - run: uv python install 3.15
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with: { bun-version-file: package.json }
